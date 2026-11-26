@@ -119,16 +119,16 @@ que, aunque parezcan misteriosas, solo dicen que una función es holomorfa cuand
 
 Después de la derivada, en análisis se estudia la integral. En análisis real, para integrar una función $f$ entre $a$ y $b$, dividimos el intervalo $(a,b)$ en trozos minúsculos $dx$ y sumamos $f(x)\,dx$ en cada trozo. Cada $f(x)\,dx$ es el área de un rectángulo minúsculo, así que la integral es el área que queda debajo de $f$. 
 
-En análisis complejo, sin embargo, hay muchos caminos posibles entre $a$ y $b$, y la integral cambia, así que para integrar $f$ entre $a$ y $b$ tenemos que elegir uno. Un _camino_ entre $a$ y $b$ es una función $\gamma: [0,1] \to \mathbb{C}$ tal que $\gamma(0) = a$ y $\gamma(1) = b$. Para integrar $f$ por un camino $\gamma$, podemos hacer lo mismo que en análisis real, dividimos el camino en pasos minúsculos $dz$ y sumamos $f(z)\,dz$ en cada paso. 
+En análisis complejo, sin embargo, hay muchos caminos posibles entre $a$ y $b$, y la integral cambia, así que para integrar $f$ entre $a$ y $b$ tenemos que elegir uno. Un _camino_ entre $a$ y $b$ es una función continua $\gamma: [0,1] \to \mathbb{C}$ tal que $\gamma(0) = a$ y $\gamma(1) = b$. Para integrar $f$ por un camino $\gamma$, podemos hacer lo mismo que en análisis real, dividimos el camino en pasos minúsculos $dz$ y sumamos $f(z)\,dz$ en cada paso. 
 
-Vamos a empezar por la integral más sencilla. Supongamos que el camino $\gamma$ empieza y acaba en un punto $z_0$ donde $f$ es holomorfa.
+Vamos a empezar por la integral más sencilla, la integral de $f$ por un camino $\gamma$ que empieza y acaba en un punto $z_0$ tal que $f$ es holomorfa por el camino y en su interior.
 
 <figure>
   <img src="../assets/images/cauchy-riemann/camino-cerrado.svg" alt="Un camino cerrado γ que da la vuelta en sentido antihorario y empieza y acaba en un punto z₀, γ(0) = γ(1) = z₀. En otro punto z del camino sale un paso dz a lo largo de γ. En rosa, las flechas f(z₀), en z₀, y f(z), en z.">
   <figcaption>En cada punto z del camino γ damos un paso dz y sumamos f(z) dz.</figcaption>
 </figure>
 
-En la sección anterior vimos que, cerca de $z_0$, la función $f$ equivale a multiplicar por $c = f'(z_0)$, así que, cerca de $z_0$, $f(z) \approx f(z_0) + c\,(z - z_0)$ y
+Como $f$ es holomorfa en $z_0$, en la sección anterior vimos que, cerca de $z_0$, la función $f$ equivale a multiplicar por $c = f'(z_0)$, así que, cerca de $z_0$, $f(z) \approx f(z_0) + c\,(z - z_0)$ y
 
 $$
 \begin{aligned}
@@ -163,9 +163,9 @@ $$
 \end{aligned}
 $$
 
-Así, $\int_\gamma z\,dz = \int_\gamma dz = 0$, por lo que $\int_\gamma f(z)\,dz = 0$.
+Así, $\int_\gamma z\,dz = \int_\gamma dz = 0$, por lo que $\int_\gamma f(z)\,dz \approx 0$.
 
-En realidad, $\int_\gamma f(z)\,dz$ no es exactamente $0$, porque $f(z) \approx f(z_0) + c\,(z - z_0)$ es solo una aproximación, que solo funciona cerca de $z_0$. Pero si $\gamma$ es minúsculo, el error es mucho más pequeño que el área que encierra $\gamma$.
+La integral $\int_\gamma f(z)\,dz$ no es exactamente $0$ porque $f(z) \approx f(z_0) + c\,(z - z_0)$ es solo una aproximación que solo funciona cerca de $z_0$. Pero si $\gamma$ es minúsculo, el error es mucho más pequeño que el área que encierra $\gamma$.
 
 Si $f$ es holomorfa en $\gamma$ y en todo lo que encierra, podemos integrar alrededor de cualquier camino cerrado $\gamma$ dividiendo el interior en cuadrados minúsculos y dando la vuelta a cada uno en sentido antihorario, empezando y acabando en uno de sus vértices. Cada lado interior lo recorren dos cuadrados vecinos, uno en cada sentido, así que se cancelan, como los pasos de $\int_\gamma dz$, y solo quedan los lados de fuera, que forman $\gamma$. Es decir, la integral alrededor de $\gamma$ es la suma de las integrales alrededor de todos los cuadrados.
 
@@ -176,7 +176,7 @@ Si $f$ es holomorfa en $\gamma$ y en todo lo que encierra, podemos integrar alre
 
 Cada una es mucho más pequeña que el área de su cuadrado, y las áreas de todos los cuadrados suman el área que encierra $\gamma$, así que la suma es mucho más pequeña que esa área. Al hacer los cuadrados cada vez más pequeños, la suma se acerca a $0$, pero la integral alrededor de $\gamma$ no cambia, así que tiene que ser $0$. Si $\gamma$ no está hecho de lados de cuadrados, los cuadrados del borde se recortan para seguir $\gamma$, pero el razonamiento es el mismo. 
 
-Por tanto, tenemos el _teorema integral de Cauchy_, si $f$ es holomorfa en $\gamma$ y en todo lo que encierra,
+Por tanto, tenemos el _teorema integral de Cauchy_, si $f$ es holomorfa en un camino cerrado $\gamma$ y en todo lo que encierra,
 
 $$
 \int_\gamma f(z)\,dz = 0.
