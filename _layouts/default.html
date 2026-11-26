@@ -41,12 +41,32 @@
           integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
-          onload="renderMathInElement(document.body, {delimiters: [
-            {left: '\\[', right: '\\]', display: true},
-            {left: '$$', right: '$$', display: true},
-            {left: '\\(', right: '\\)', display: false},
-            {left: '$', right: '$', display: false}
-          ]})"></script>
+          onload="renderMath()"></script>
+  <script>
+    function renderMath() {
+      renderMathInElement(document.body, {delimiters: [
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$$', right: '$$', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ]});
+      // Browsers may break the line between a KaTeX box and the text after it,
+      // leaving a line that starts with ",". Glue trailing punctuation to the math.
+      // auto-render puts each formula in its own wrapper span; the text follows that.
+      document.querySelectorAll('.katex').forEach(function (katex) {
+        var math = katex.parentNode;
+        var next = math.nextSibling;
+        if (math.classList.contains('katex-display') || !next || next.nodeType !== Node.TEXT_NODE) return;
+        var punctuation = next.data.match(/^[,.;:!?)\]»]+/);
+        if (!punctuation) return;
+        next.data = next.data.slice(punctuation[0].length);
+        var noBreak = document.createElement('span');
+        noBreak.style.whiteSpace = 'nowrap';
+        math.replaceWith(noBreak);
+        noBreak.append(math, punctuation[0]);
+      });
+    }
+  </script>
   {%- endif %}
 </head>
 <body>
