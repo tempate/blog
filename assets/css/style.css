@@ -163,6 +163,7 @@ body {
 .post-content figcaption {
     font-size: 0.9em;
     color: var(--muted);
+    text-align: center;
 }
 
 /* long display formulas scroll instead of running past the column */

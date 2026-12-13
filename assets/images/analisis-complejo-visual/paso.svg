@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220" font-family="Inconsolata, monospace" font-size="18">
+<defs>
+<marker id="step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e5e65"/></marker>
+<marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b509ac"/></marker>
+</defs>
+<text x="20" y="35" fill="#b509ac">corriente</text>
+<line x1="20" y1="65" x2="80" y2="65" stroke="#b509ac" stroke-width="2" marker-end="url(#flow)"/>
+<line x1="20" y1="115" x2="80" y2="115" stroke="#b509ac" stroke-width="2" marker-end="url(#flow)"/>
+<line x1="20" y1="165" x2="80" y2="165" stroke="#b509ac" stroke-width="2" marker-end="url(#flow)"/>
+<line x1="270" y1="65" x2="325" y2="65" stroke="#b509ac" stroke-width="2" marker-end="url(#flow)"/>
+<line x1="270" y1="115" x2="325" y2="115" stroke="#b509ac" stroke-width="2" marker-end="url(#flow)"/>
+<line x1="270" y1="165" x2="325" y2="165" stroke="#b509ac" stroke-width="2" marker-end="url(#flow)"/>
+<line x1="110" y1="165" x2="230" y2="165" stroke="#5e5e65" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="230" y1="165" x2="230" y2="65" stroke="#5e5e65" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="110" y1="165" x2="230" y2="65" stroke="#5e5e65" stroke-width="2.5" marker-end="url(#step)"/>
+<text x="165" y="105" text-anchor="end" fill="#5e5e65">dz</text>
+<text x="170" y="190" text-anchor="middle" fill="#5e5e65">dx</text>
+<text x="240" y="120" fill="#5e5e65">dy</text>
+</svg>
